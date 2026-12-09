@@ -1,18 +1,31 @@
 # README Format
 
-Standard for `README.md` files in ROS 2 packages. The README is a concise overview of the package, its interfaces, and the steps required to install, build, run, and integrate it. Detailed technical documentation belongs in `docs/`.
+Standard for `README.md` files in ROS 2 packages, with a variant for hardware projects (robots, embedded and microcontroller code, vehicles). The README is a concise overview of the package, its interfaces, and the steps required to install, build, run, and integrate it. Detailed technical documentation belongs in `docs/`.
+
+[`example_readme.md`](example_readme.md) shows every section and element this format allows, filled in for a fictional robot.
 
 ## General Conventions
 
 - Use Markdown and GitHub Flavored Markdown; use HTML only when needed for the centered header.
 - Use one top-level heading, consistent section names, and the section order defined below.
-- Keep descriptions to one line wherever possible. Prefer bullets and code blocks over tables.
+- Keep descriptions to one line wherever possible. Prefer bullets and code blocks for descriptions and procedures.
+- Use tables for reference data that is read across columns: pinouts, hardware components, wiring, parameter summaries and demonstration media. Never convert such a table to bullets.
 - Use backticks for package, node, topic, parameter, executable, file, and directory names.
 - Use relative links for repository files and direct links to external dependencies and references.
 - Document actual interfaces, supported environments, and requirements; do not infer unverified functionality from filenames or advertise untested compatibility.
 - Omit inapplicable sections and unused placeholders. For an existing node with no publishers or subscribers, write `None` under the corresponding label.
 - Do not include AI credits, AI commentary, development-session summaries, or extraneous metadata. Preserve all required human and third-party attribution.
 - Keep the README synchronized with the source code, `package.xml`, build configuration, launch files, and configuration files.
+
+## Updating an Existing README
+
+When bringing an existing README into this format, add to it; do not rewrite it.
+
+- Keep the original text and wording verbatim, including curated overviews, architecture descriptions, control-loop pseudocode, setup guides, tables and media. Do not simplify, shorten, paraphrase or reorder sentences.
+- Add only what is missing: the centered header and badges, **Key Dependencies**, a table of contents, and any missing sections from [Section Order](#section-order) (for example Dependencies, File Structure, References, Authors and Contributors, License, Notes).
+- Keep the original section headings and their order where they differ from this standard; insert the added sections around them.
+- Fix only clear errors (broken links, typos) and list each fix in the commit message.
+- Before the first substantial change, save the previous version as `README_OLD.md` next to `README.md`, and link it under Notes.
 
 ## Header
 
@@ -42,6 +55,20 @@ Use only relevant, accurate badges: ROS distribution, operating system, language
 12. Authors and Contributors
 13. License
 14. Notes (optional)
+
+### Hardware Projects
+
+For projects that run on physical hardware, add these optional sections after the header, in this order, and use them in place of Nodes when the project is not a ROS package:
+
+1. Project Overview: what was built, for which competition, course or client, with a link to the project page.
+2. Hardware Architecture: a table of subsystems or components with description and interface.
+3. Pinout Summary: a table of device/signal, pin(s) and notes, followed by one sentence on how to remap pins in software.
+4. Software Architecture: operating system, language, key libraries, runtime orchestration and a bullet list of subsystem modules with relative links.
+5. Control Loop: the main loop as fenced pseudocode.
+
+Setup may be a single numbered **Setup & Duplication Guide** (prepare the board, clone, install, wire, calibrate, run, analyze) in place of separate Installation, Build and Usage sections.
+
+Add an optional **Demonstration Videos** section after Usage: a table of run, embedded thumbnail linking to the video, and one-line summary.
 
 ## Section Requirements
 
