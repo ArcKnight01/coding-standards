@@ -25,7 +25,8 @@ When bringing an existing README into this format, add to it; do not rewrite it.
 - Add only what is missing: the centered header and badges, **Key Dependencies**, a table of contents, and any missing sections from [Section Order](#section-order) (for example Dependencies, File Structure, References, Authors and Contributors, License, Notes).
 - Keep the original section headings and their order where they differ from this standard; insert the added sections around them.
 - Fix only clear errors (broken links, typos) and list each fix in the commit message.
-- Before the first substantial change, save the previous version as `README_OLD.md` next to `README.md`, and link it under Notes.
+- Before the first substantial change, save the previous version as `README_OLD.md` next to `README.md`.
+- Put maintenance notes (README_OLD pointers, reformat remarks, missing-file observations and other AI-generated review notes) in a `NOTES.md` next to `README.md`, not in the README.
 
 ## Header
 
