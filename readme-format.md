@@ -25,7 +25,7 @@ When bringing an existing README into this format, add to it; do not rewrite it.
 
 - Keep the original text and wording verbatim, including curated overviews, architecture descriptions, control-loop pseudocode, setup guides, tables and media. Do not simplify, shorten, paraphrase or reorder sentences.
 - Add only what is missing: the centered header and badges, **Key Dependencies**, the Overview, a table of contents, and any missing sections from [Section Order](#section-order).
-- Move whole sections, unchanged, into the standard order, and rename a heading only to the standard name for the same content (for example "Project Overview" to "Description"). Never split or reword the text of a section.
+- Move whole sections, unchanged, into the standard order, and rename a heading only to the standard name for the same content (for example "Project Overview" to "Description"). A section may be split only along its existing subsections (for example hardware steps of a setup guide into Hardware Setup); never reword its text.
 - Formatting fixes that keep the wording are allowed, for example putting pseudocode or commands in fenced code blocks so they render.
 - Fix only clear errors (broken links, typos) and list each fix in the commit message.
 - Before the first substantial change, save the previous version as `README_OLD.md` next to `README.md`.
