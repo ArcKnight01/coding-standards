@@ -1,15 +1,17 @@
 # README Format
 
-Standard for `README.md` files in ROS 2 packages, with a variant for hardware projects (robots, embedded and microcontroller code, vehicles). The README is a concise overview of the package, its interfaces, and the steps required to install, build, run, and integrate it. Detailed technical documentation belongs in `docs/`.
+Standard for `README.md` files in ROS 2 repositories (single- and multi-package) and hardware projects (robots, embedded and microcontroller code, vehicles). The README is a concise overview of the project, its hardware and software architecture, and the steps required to set up, install, build, run, and integrate it. Detailed technical documentation belongs in `docs/`.
 
 [`example_readme.md`](example_readme.md) shows every section and element this format allows, filled in for a fictional robot.
 
+Prefer concise prose, diagrams, equations, code blocks and compact lists to tables in all project documentation. Reserve tables for genuine row-and-column comparisons or dense structured reference data when they materially improve readability. Do not add tables by default; preserve existing tables when useful.
+
 ## General Conventions
 
-- Use Markdown and GitHub Flavored Markdown; use HTML only when needed for the centered header.
+- Use Markdown and GitHub Flavored Markdown; use HTML only when needed for the centered header and images.
 - Use one top-level heading, consistent section names, and the section order defined below.
 - Keep descriptions to one line wherever possible. Prefer bullets and code blocks for descriptions and procedures.
-- Use tables for reference data that is read across columns: pinouts, hardware components, wiring, parameter summaries and demonstration media. Never convert such a table to bullets.
+- Use tables for dense reference data read across columns: hardware components, pinouts, script and launch arguments (`Argument`, `Default`, `Description`), modes, test results and demonstration videos. Never convert such a table to bullets.
 - Use backticks for package, node, topic, parameter, executable, file, and directory names.
 - Use relative links for repository files and direct links to external dependencies and references.
 - Document actual interfaces, supported environments, and requirements; do not infer unverified functionality from filenames or advertise untested compatibility.
@@ -22,292 +24,179 @@ Standard for `README.md` files in ROS 2 packages, with a variant for hardware pr
 When bringing an existing README into this format, add to it; do not rewrite it.
 
 - Keep the original text and wording verbatim, including curated overviews, architecture descriptions, control-loop pseudocode, setup guides, tables and media. Do not simplify, shorten, paraphrase or reorder sentences.
-- Add only what is missing: the centered header and badges, **Key Dependencies**, a table of contents, and any missing sections from [Section Order](#section-order) (for example Dependencies, File Structure, References, Authors and Contributors, License, Notes).
+- Add only what is missing: the centered header and badges, **Key Dependencies**, the Overview, a table of contents, and any missing sections from [Section Order](#section-order).
 - Keep the original section headings and their order where they differ from this standard; insert the added sections around them.
+- Formatting fixes that keep the wording are allowed, for example putting pseudocode or commands in fenced code blocks so they render.
 - Fix only clear errors (broken links, typos) and list each fix in the commit message.
 - Before the first substantial change, save the previous version as `README_OLD.md` next to `README.md`.
-- Put maintenance notes (README_OLD pointers, reformat remarks, missing-file observations and other AI-generated review notes) in a `NOTES.md` next to `README.md`, not in the README.
-
-## Header
-
-Inspired by [Pinocchio](https://github.com/stack-of-tasks/pinocchio/blob/devel/README.md) and [Coal](https://github.com/coal-library/coal/blob/devel/README.md).
-
-1. Center the package name and optionally a project logo.
-2. Place a centered row of compact, hyperlinked badges immediately below the title. Use Shields.io for static badges and the actual CI provider for dynamic build/test badges.
-3. Include a one- or two-sentence package description.
-4. List hyperlinked key dependencies and link to `docs/`.
-5. Include a compact table of contents when useful; omit it for short READMEs.
-
-Use only relevant, accurate badges: ROS distribution, operating system, language standard, CI status, documentation, license, and release version. Do not invent successful builds or tests. Link each badge to its corresponding resource. Avoid download counters, decorative badges, and AI-service badges. An optional logo should be stored in the repository and have descriptive alternative text.
+- Put maintenance notes (`README_OLD.md` pointers, reformat remarks, missing-file observations and other AI-generated review notes) in a `NOTES.md` next to `README.md`, not in the README.
 
 ## Section Order
 
-1. Header and description
-2. Nodes
-3. Installation
-4. Build
-5. Usage
-6. Configuration
-7. Launch Files
-8. Dependencies
-9. File Structure
-10. Key Files
-11. References
-12. Authors and Contributors
-13. License
-14. Notes (optional)
+1. **Header:** title, badges, **Key Dependencies**, **Documentation**.
+2. **Overview:** one or two sentences, directly below the header.
+3. **Table of Contents**
+4. **Description:** the full project description (see below); the Overview is its short form.
+5. **Hardware Architecture** (hardware projects)
+6. **Wiring:** circuit diagram, then the Pinout Summary (hardware projects).
+7. **Hardware Setup:** preparing the board, wiring, calibration (hardware projects).
+8. **Software Architecture:** summary, Key Modules, Packages and Nodes (ROS 2), Data Flow, Control Loop, File Structure.
+9. **Dependencies**
+10. **Quick Start** (optional)
+11. **Installation**
+12. **Build**
+13. **Usage:** per script or launch file, with argument tables.
+14. **Configuration** and **Launch Files**
+15. **Tests** (optional)
+16. **Demonstration Videos** (optional)
+17. **Implementation Status** (optional)
+18. **Authors and Contributors** (with Acknowledgements)
+19. **References**
+20. **License**
+21. **Related Repositories** (optional)
 
-### Hardware Projects
-
-For projects that run on physical hardware, add these optional sections after the header, in this order, and use them in place of Nodes when the project is not a ROS package:
-
-1. Project Overview: what was built, for which competition, course or client, with a link to the project page.
-2. Hardware Architecture: a table of subsystems or components with description and interface.
-3. Pinout Summary: a table of device/signal, pin(s) and notes, followed by one sentence on how to remap pins in software.
-4. Software Architecture: operating system, language, key libraries, runtime orchestration and a bullet list of subsystem modules with relative links.
-5. Control Loop: the main loop as fenced pseudocode.
-
-Setup may be a single numbered **Setup & Duplication Guide** (prepare the board, clone, install, wire, calibrate, run, analyze) in place of separate Installation, Build and Usage sections.
-
-Add an optional **Demonstration Videos** section after Usage: a table of run, embedded thumbnail linking to the video, and one-line summary.
+Hardware always comes before software: what the hardware is, how it is wired, and how it is set up, before the software that runs on it. Projects without hardware omit sections 5–7.
 
 ## Section Requirements
 
-### Nodes
+### Header
 
-For each node, give its default runtime name and a one-line description. Include its executable name if different. List publishers and subscribers separately using the exact default topic names and message types. Preserve relative, absolute, and private naming; identify configurable or remapped names when relevant.
+Inspired by [Pinocchio](https://github.com/stack-of-tasks/pinocchio/blob/devel/README.md) and [Coal](https://github.com/coal-library/coal/blob/devel/README.md).
 
-Use the same format for service servers/clients and action servers/clients where applicable. Include required and broadcast TF transforms where relevant. Include critical frame, timing, or QoS constraints briefly if they are necessary for integration; move complete interface specifications to `docs/`. Omit automatically generated infrastructure interfaces unless they are relevant.
+1. Center the project name and optionally a project logo.
+2. Place a centered row of compact, hyperlinked badges immediately below the title. Use Shields.io for static badges and the actual CI provider for dynamic build/test badges.
+3. List hyperlinked key dependencies (**Key Dependencies:**), and link to `docs/`, the project page and any external technical document (**Documentation:**).
 
-### Installation and Build
+Use only relevant, accurate badges: ROS distribution, operating system, language standard, CI status, documentation, license, and release version. Do not invent successful builds or tests. Link each badge to its corresponding resource. Avoid download counters, decorative badges, and AI-service badges. An optional logo should be stored in the repository and have descriptive alternative text.
 
-Specify supported environments, prerequisites, clone commands, required branches or submodules, external repository imports, `rosdep` dependencies, and any mandatory manual dependency installation. Include commands with explicit working directories. Provide build and workspace-sourcing instructions and any required build options. Keep the primary installation procedure complete; move optional installation methods and troubleshooting to `docs/`.
+### Overview and Description
 
-### Usage
+The **Overview** is one or two sentences directly below the header: what the project is and what it does.
 
-Include a minimal working `ros2 run` or `ros2 launch` example, as applicable. Document essential arguments. Move extended workflows, tutorials, simulation scenarios, and integration examples to `docs/`.
+The **Description** follows the table of contents and is the full account: what was built, for which competition, course, client or sponsor, the main hardware, and what orchestrates the system. Link the project page (media, results) and any technical document. Credit upstream implementations the project builds on, and state honestly what is implemented, preferred and tested.
 
-### Configuration and Launch Files
+A high-level **data-flow diagram** may follow the Description: an SVG from `docs/diagrams/`, or a Mermaid `flowchart` when no SVG exists (see [Data Flow](#data-flow)).
 
-List relevant files as relative Markdown links, with one-line descriptions. Include only the parameters and launch arguments essential to basic operation. Move complete parameter specifications, tuning procedures, and detailed launch behavior to `docs/`.
+### Hardware Architecture
 
-### Dependencies
+A table of subsystems or components with **Description** and **Interface** columns (GPIO, PWM, I²C, SPI, UART, CSI, USB).
 
-List direct ROS packages, external libraries, system dependencies, and external repositories where applicable. Link key dependencies to their official documentation or upstream repositories. Match `package.xml`, `CMakeLists.txt`, `setup.py`, and other applicable manifests. Required dependency installation must be covered in Installation. Do not enumerate all transitive dependencies.
+### Wiring
 
-### File Structure and Key Files
+1. **Circuit Diagram:** an image of the circuit or wiring diagram stored in the repository, with descriptive alternative text, and a note on any connection the image does not show.
+2. **Pinout Summary:** one table per board, with peripheral, pin(s) and notes. State the numbering scheme in the column header (for example BCM), use `→` to map each signal to its pin (`IN1 → 14 · IN2 → 15 · PWM/EN → 18`), mark optional or disabled-by-default devices, and name the code variable or argument that sets each pin. Follow it with one sentence on how to remap pins in software, and a note on which interfaces the default runtime actually uses.
 
-Show the main directory structure in a fenced `text` block, equivalent to `tree -L N` at the package root. Choose the depth necessary to show the main directories and significant files (usually 2–3). Exclude generated files, caches, and build artifacts. For example:
+### Hardware Setup
+
+Numbered steps, one heading each, done before any software setup:
+
+1. Prepare the board: OS image, interfaces to enable (SSH, I²C, camera, serial), and how to connect (`ssh user@host.local`).
+2. Wire the hardware: refer to [Wiring](#wiring), and state power and grounding requirements.
+3. Calibrate sensors: which routine to run, what to record, and what to verify before each run.
+
+### Software Architecture
+
+Concise and clear. Start with summary bullets:
+
+- **Operating System**, **Language**, **Key Libraries**
+- **Runtime Orchestration:** what the entry point or launch file coordinates.
+
+Then the following subsections, as applicable.
+
+#### Key Modules
+
+A list of relative links to each module, script or source file with a one-line description of what it wraps, manages or computes. This replaces a separate Key Files section.
+
+#### Packages and Nodes
+
+For ROS 2 repositories, list each package with a relative link to its README and a one-line description. In a multi-package workspace, group packages as this repository's packages, vendored third-party packages, third-party checkouts (`vcs import`), and patches.
+
+Under each package, give each node a heading with its default runtime name and a one-line description. Include its executable name if different. List publishers and subscribers separately using the exact default topic names and message types. Preserve relative, absolute, and private naming; identify configurable or remapped names when relevant. Use the same format for service servers/clients and action servers/clients where applicable. Include required and broadcast TF transforms where relevant. Include critical frame, timing, or QoS constraints briefly if they are necessary for integration; move complete interface specifications to the package README or `docs/`. Omit automatically generated infrastructure interfaces unless they are relevant. In a multi-package repository, list each main package as a heading with its nodes beneath it, each node with its publishers and subscribers, as in a single-package repository; put full interface specifications in each package's README and link to them.
+
+#### Data Flow
+
+Call architecture diagrams **data flow** diagrams. Embed an SVG from `docs/diagrams/` when one exists. Otherwise use a Mermaid `flowchart` that shows each sensor or input, the module that reads it, and the data passed between modules on the arrows (interface or quantity, for example `I2C`, `"position & velocity"`):
+
+````markdown
+```mermaid
+flowchart LR
+    IMU["BNO055 IMU"] -->|I2C| IMUPY["IMU.py"]
+    IMUPY -->|"linear acceleration & orientation"| ODOM["Odometry.py"]
+    ODOM -->|"position & velocity"| CTRL["Controller.py"]
+```
+````
+
+#### Control Loop
+
+The main loop as fenced pseudocode, followed by one sentence on what this repository does and does not implement when relevant. Whether this subsection is standard is an open decision; see [`NOTES.md`](NOTES.md).
+
+#### File Structure
+
+Optional; most useful in large or multi-package repositories. Show the main directory structure in a fenced `text` block, equivalent to `tree -L N` at the root, inside a collapsed `<details>` block. Choose the depth necessary to show the main directories and significant files (usually 2–3). Exclude generated files, caches, and build artifacts:
 
 ```bash
 tree -L 3 -I 'build|install|log|__pycache__|.git|.venv'
 ```
 
-List key implementation files with relative links and one-line descriptions. Move detailed class, function, and file-level architecture to `docs/`.
+### Dependencies
 
-### References, Authors and Contributors, License
+List direct ROS packages, external libraries, system dependencies, and external repositories where applicable. Link key dependencies to their official documentation or upstream repositories. Match `package.xml`, `CMakeLists.txt`, `setup.py`, `requirements.txt` and other applicable manifests. Required dependency installation must be covered in Installation. Do not enumerate all transitive dependencies.
 
-Link principal academic papers, original algorithm implementations, third-party repositories, and relevant documentation. Identify upstream implementations and forks accurately. List verified human authors, contributors, and maintainers. State the actual license and link to its license file (use the correct relative path for multi-package repositories). Preserve third-party licenses and required notices. Detailed literature reviews and derivations belong in `docs/`.
+### Quick Start
 
-### Notes
+Optional. The shortest path to a working run on an already prepared machine, one subsection per workflow (for example a laptop workflow for editing and plotting, and a board or robot workflow), as numbered steps.
 
-Optional, at the end. Keep only concise, consequential known issues, compatibility limitations, essential workarounds, or version/commit requirements. Link to issue trackers, changelogs, or detailed documentation rather than duplicating histories. Do not relegate requirements necessary for installation or safe operation to Notes alone.
+### Installation and Build
 
-## README Template
+Specify supported environments (with the tested hardware and versions), prerequisites, clone commands, required branches or submodules, external repository imports, `rosdep` dependencies, and any mandatory manual dependency installation. Use numbered steps, one heading each. When a step follows an official guide, say so in an italic line with the link, and end the step with a check that it worked. Include commands with explicit working directories. Provide build and workspace-sourcing instructions and any required build options. Keep the primary installation procedure complete; move optional installation methods and troubleshooting to `docs/`.
 
-Copy the contents of the following block into the package's `README.md`. Replace placeholders and remove examples, badges, or sections that do not apply. Jazzy, Ubuntu 24.04, and the C++ file structure below are examples, not mandatory compatibility requirements.
+### Usage
 
-````markdown
-<h1 align="center">package_name</h1>
+One subsection per script, executable or launch file, titled with its name and purpose (for example ``### `Controller.py` — main telemetry loop``):
 
-<!-- Optional logo: include only if a real logo exists. -->
-<!-- <p align="center"><img src="docs/assets/logo.png" width="400" alt="Package logo" /></p> -->
+1. One sentence on when and where to run it.
+2. The command synopsis in a code block, with optional arguments in brackets.
+3. An argument table, always in this form:
 
-<p align="center">
-  <a href="https://docs.ros.org/en/jazzy/"><img src="https://img.shields.io/badge/ROS%202-Jazzy-22314E" alt="ROS 2 Jazzy" /></a>
-  <a href="https://releases.ubuntu.com/24.04/"><img src="https://img.shields.io/badge/Ubuntu-24.04-E95420" alt="Ubuntu 24.04" /></a>
-  <a href="https://en.cppreference.com/w/cpp/17"><img src="https://img.shields.io/badge/C%2B%2B-17-00599C" alt="C++17" /></a>
-  <a href="docs/"><img src="https://img.shields.io/badge/docs-view-brightgreen" alt="Documentation" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-LICENSE_NAME-blue" alt="License" /></a>
-</p>
+   | Argument | Default | Description |
+   |---|---|---|
+   | `--mode MODE` | `odometry_only` | Navigation pipeline; see the modes table |
 
-<!-- Optional CI badge: add inside the badge row only if the workflow exists.
-<a href="https://github.com/OWNER/REPOSITORY/actions/workflows/WORKFLOW.yml"><img src="https://github.com/OWNER/REPOSITORY/actions/workflows/WORKFLOW.yml/badge.svg?branch=BRANCH" alt="Build status" /></a>
--->
+4. A table of modes or enumerated values when an argument selects between them (`Mode`, `Description`).
+5. **Examples:** a code block of commented example commands.
+6. What to expect and how the run ends or is stopped.
 
-One-line description of the package and its functionality.
+Scripts without arguments may share a short subsection. Move extended workflows, tutorials, simulation scenarios, and integration examples to `docs/`.
 
-**Key Dependencies:** [Dependency 1](DEPENDENCY_URL), [Dependency 2](DEPENDENCY_URL)
+### Configuration and Launch Files
 
-**Documentation:** [docs/](docs/)
+List relevant files as relative Markdown links, with one-line descriptions. Give launch arguments and essential parameters in an `Argument` / `Default` / `Description` table. Move complete parameter specifications, tuning procedures, and detailed launch behavior to `docs/`.
 
-## Table of Contents
+### Tests
 
-- [Nodes](#nodes)
-- [Installation](#installation)
-- [Build](#build)
-- [Usage](#usage)
-- [Configuration](#configuration)
-- [Launch Files](#launch-files)
-- [Dependencies](#dependencies)
-- [File Structure](#file-structure)
-- [Key Files](#key-files)
-- [References](#references)
-- [Authors and Contributors](#authors-and-contributors)
-- [License](#license)
-- [Notes](#notes)
+Optional. For each test: one sentence on what it checks, the command, the inputs it uses, and a dated status line. Add a table of result values and their meaning when the tests report them.
 
-## Nodes
+### Demonstration Videos
 
-### `node_name`
+Optional. A table of run, embedded thumbnail linking to the video, and a one-line summary.
 
-One-line description of the node.
+### Implementation Status
 
-**Executable:** `executable_name`
+Optional, dated ("Checked against the code on …"). Where the running system differs from the target design or diagrams, one bullet per component with a bold label.
 
-**Publishers:**
+### Authors and Contributors, References, License
 
-- `/topic_name` (`message_package/msg/MessageType`): One-line description.
+List verified human authors, contributors, and maintainers, then Acknowledgements (team, mentors, sponsors, organizers, communities). Link principal academic papers, original algorithm implementations, third-party repositories, and relevant documentation. Identify upstream implementations and forks accurately. State the actual license and link to its license file (use the correct relative path for multi-package repositories). Preserve third-party licenses and required notices. Detailed literature reviews and derivations belong in `docs/`.
 
-**Subscribers:**
+### Related Repositories
 
-- `/topic_name` (`message_package/msg/MessageType`): One-line description.
-- `/another_topic_name` (`message_package/msg/MessageType`): One-line description.
-
-**Service Servers:**
-
-- `/service_name` (`service_package/srv/ServiceType`): One-line description.
-
-**Service Clients:**
-
-- `/service_name` (`service_package/srv/ServiceType`): One-line description.
-
-**Action Servers:**
-
-- `/action_name` (`action_package/action/ActionType`): One-line description.
-
-**Action Clients:**
-
-- `/action_name` (`action_package/action/ActionType`): One-line description.
-
-**TF:**
-
-- Required: `parent_frame` → `child_frame`: One-line description.
-- Published: `parent_frame` → `child_frame`: One-line description.
-
-## Installation
-
-### Requirements
-
-- Ubuntu 24.04
-- [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/)
-- [colcon](https://colcon.readthedocs.io/)
-- [rosdep](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Rosdep.html) (initialized before use)
-
-### Clone Repository
-
-```bash
-mkdir -p ~/ros2_ws/src
-cd ~/ros2_ws/src
-git clone <repository_url>
-```
-
-### Install Dependencies
-
-```bash
-source /opt/ros/jazzy/setup.bash
-cd ~/ros2_ws
-rosdep update
-rosdep install --from-paths src --ignore-src --rosdistro jazzy -y
-```
-
-<!-- Add required external repository imports, submodule initialization, and manual dependency installation in their actual execution order. -->
-
-## Build
-
-```bash
-source /opt/ros/jazzy/setup.bash
-cd ~/ros2_ws
-colcon build --packages-up-to package_name
-source install/setup.bash
-```
-
-## Usage
-
-```bash
-ros2 run package_name executable_name
-```
-
-Or launch:
-
-```bash
-ros2 launch package_name example.launch.py
-```
-
-## Configuration
-
-- [`config/parameters.yaml`](config/parameters.yaml): One-line description.
-
-## Launch Files
-
-- [`launch/example.launch.py`](launch/example.launch.py): One-line description.
-
-## Dependencies
-
-- [ROS package](DEPENDENCY_URL): One-line description.
-- [External library](DEPENDENCY_URL): One-line description.
-
-## File Structure
-
-```text
-package_name/
-├── config/
-│   └── parameters.yaml
-├── docs/
-├── include/
-│   └── package_name/
-├── launch/
-│   └── example.launch.py
-├── src/
-│   └── node_name.cpp
-├── test/
-├── CMakeLists.txt
-├── package.xml
-├── README.md
-└── LICENSE
-```
-
-## Key Files
-
-- [`src/node_name.cpp`](src/node_name.cpp): One-line description.
-- [`include/package_name/node_name.hpp`](include/package_name/node_name.hpp): One-line description.
-- [`CMakeLists.txt`](CMakeLists.txt): Build configuration.
-- [`package.xml`](package.xml): Package manifest and dependencies.
-
-## References
-
-- [Paper Title — Author et al. (Year)](PAPER_URL)
-- [Upstream Repository](REPOSITORY_URL)
-
-## Authors and Contributors
-
-- [Author Name](PROFILE_URL): Author.
-- [Contributor Name](PROFILE_URL): Contributor.
-- [Maintainer Name](PROFILE_URL): Maintainer.
-
-## License
-
-This package is licensed under the [License Name](LICENSE).
-
-## Notes
-
-- [Known issue or relevant limitation](ISSUE_URL): One-line description.
-````
+Optional. Each companion repository with a link and one line on its role, and where copied documents (diagrams, format guides) are maintained.
 
 ## Formatting References
 
 - [Markdown Guide](https://www.markdownguide.org/getting-started/)
 - [GitHub Flavored Markdown](https://github.github.com/gfm/)
+- [GitHub Mermaid diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
 - [Shields.io](https://shields.io/docs/)
 - [GitHub Actions workflow status badges](https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge)
 - [ROS 2 Jazzy documentation](https://docs.ros.org/en/jazzy/)

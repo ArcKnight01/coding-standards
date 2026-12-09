@@ -8,5 +8,7 @@ Format guides shared across projects.
 - [`example_readme.md`](example_readme.md): a complete example README using every section and element the format allows.
 - [`design-doc-format.md`](design-doc-format.md): structure of design documents.
 - [`diagram-format.md`](diagram-format.md): conventions for system and data-flow diagrams.
+- [`companion-doc-format.md`](companion-doc-format.md): structure of companion documents.
+- [`engineering-workflow.md`](engineering-workflow.md): engineering workflow, with figures in `engineering-workflow-figures/`.
 - [`devops.md`](devops.md): repository, branching, build and release practices.
 - [`NOTES.md`](NOTES.md): review notes and open decisions about these guides.
