@@ -9,3 +9,4 @@ Format guides shared across projects.
 - [`design-doc-format.md`](design-doc-format.md): structure of design documents.
 - [`diagram-format.md`](diagram-format.md): conventions for system and data-flow diagrams.
 - [`devops.md`](devops.md): repository, branching, build and release practices.
+- [`NOTES.md`](NOTES.md): review notes and open decisions about these guides.
