@@ -35,3 +35,8 @@ Sources reviewed: Sinkers (`ArcKnight01/Sinkers`, original README, the same as `
 - traversability: Usage commands hardcode `~/Repos/ROS2/EECE555x_Projects/traversability`; check the spelling of "Jacob Sulliva" in Authors.
 - NURobotics: Setup step "6. Run the System" follows step 7 and is not a heading; the clone URL uses the old repository name.
 - Sinkers: a stray link is joined to "configuration file" in Setup step 4, and "speedview" in the video table should probably read "speed".
+
+## 2026-12-09: section order and adopted recommendations
+
+- Adopted into `readme-format.md`: Overview then Table of Contents then Description; hardware (Architecture, Wiring, Setup) before software; Packages and Nodes, Data Flow (SVG or Mermaid), Control Loop and File Structure under Software Architecture; Key Modules replaces Key Files; Quick Start; per-script Usage with `Argument | Default | Description` tables; numbered installation steps with checks; Tests; Implementation Status; Related Repositories.
+- Still open: the Control Loop decision above, and a voice and diction section.
