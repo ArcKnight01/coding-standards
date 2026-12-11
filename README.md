@@ -11,4 +11,5 @@ Format guides shared across projects.
 - [`companion-doc-format.md`](companion-doc-format.md): structure of companion documents.
 - [`engineering-workflow.md`](engineering-workflow.md): engineering workflow, with figures in `engineering-workflow-figures/`.
 - [`devops.md`](devops.md): repository, branching, build and release practices.
+- [`hamill.md`](hamill.md): code style and review conventions from an external review, for comparison.
 - [`NOTES.md`](NOTES.md): review notes and open decisions about these guides.
