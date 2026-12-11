@@ -10,6 +10,7 @@ Format guides shared across projects.
 - [`diagram-format.md`](diagram-format.md): conventions for system and data-flow diagrams.
 - [`companion-doc-format.md`](companion-doc-format.md): structure of companion documents.
 - [`engineering-workflow.md`](engineering-workflow.md): engineering workflow, with figures in `engineering-workflow-figures/`.
+- [`.flake8`](.flake8): `flake8` settings that accept the code format's layout.
 - [`devops.md`](devops.md): repository, branching, build and release practices.
 - [`hamill.md`](hamill.md): code style and review conventions from an external review, for comparison.
 - [`NOTES.md`](NOTES.md): review notes and open decisions about these guides.

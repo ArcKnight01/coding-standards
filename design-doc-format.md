@@ -650,7 +650,7 @@ Represents the intrinsic parameters of a camera.
 
 For expanded Python functions, use qualified names such as `CameraModel.project` or `camera_model.project`, and use fenced `python` declarations rather than `cpp`. Their Parameters, Returns and Exceptions sections correspond to the NumPy docstring's `Parameters`, `Returns` and `Raises`. Preserve actual decorators and type annotations. In hybrid directories, group symbols by language or module only when necessary for clarity; keep distinct implementations separate even if they expose equivalent interfaces.
 
-Use Python docstrings for declaration-level contracts, following the existing project convention (e.g., Google, NumPy or Sphinx style). Do not require changing source comments or docstrings during a Markdown-only documentation task.
+Use NumPy-style Python docstrings for declaration-level contracts, as [`code_format.md`](code_format.md) requires. Do not require changing source comments or docstrings during a Markdown-only documentation task.
 
 ## Description Conventions
 
@@ -677,22 +677,23 @@ Use a single-line documentation comment when sufficient:
 
 ```cpp
 /// Determines whether a cell lies within the grid boundaries.
-bool isWithinBounds(int row, int col) const;
+bool isWithinBounds( int row, int col ) const;
 ```
 
 Use structured documentation when parameter or return semantics need clarification:
 
 ```cpp
 /**
- * @brief Determines whether a cell lies within the grid boundaries.
- * @param row Row index of the cell.
- * @param col Column index of the cell.
- * @return Whether both indices lie within the grid boundaries.
+ * Determines whether a cell lies within the grid boundaries.
+ *
+ * @param row  Row index of the cell.
+ * @param col  Column index of the cell.
+ * @return     Whether both indices lie within the grid boundaries.
  */
-bool isWithinBounds(int row, int col) const;
+bool isWithinBounds( int row, int col ) const;
 ```
 
-Use `@tparam`, `@param`, `@return`, `@retval`, `@pre`, `@post`, `@throws`, `@note`, `@warning` and `@see` where applicable. Avoid duplicating header documentation above the corresponding implementation.
+Follow the Doxygen layout of [`code_format.md`](code_format.md) (a summary line, no `@brief`). Use `@tparam`, `@param`, `@return`, `@retval`, `@pre`, `@post`, `@throws`, `@note`, `@warning` and `@see` where applicable. Avoid duplicating header documentation above the corresponding implementation.
 
 Use Python docstrings for the equivalent declaration-level contracts in Python. The source declaration and implementation are the primary evidence for actual behaviour; document discrepancies with existing source comments rather than silently treating them as correct. Keep the Markdown inventory synchronized with the source.
 
@@ -819,8 +820,6 @@ Resolves a path planning algorithm from its identifier.
 
 Populate the member inventories, enumeration cases and exact function declarations after inspecting the corresponding source files. The example deliberately does not assert their contents.
 
-
-
 ## Validation
 
 Before finalizing a `design.md`:
@@ -845,6 +844,5 @@ Before finalizing a `design.md`:
 - [GitHub Mathematical Expressions](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions)
 - [Mermaid Flowcharts](https://mermaid.js.org/syntax/flowchart.html)
 - [GitHub Diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
-- [Doxygen Documentation Commands](https://www.doxygen.nl/manual/commands.html)
 - [GitHub — Basic Writing and Formatting Syntax (Heading Links)](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax)
 - [PEP 257 — Docstring Conventions](https://peps.python.org/pep-0257/)

@@ -10,7 +10,7 @@ Every part of a software implementation should be understandable from first prin
 
 - **Two kinds of function.** Mathematical building blocks implement one calculation directly. Higher-level functions are made of calls to building blocks. A rare hybrid has a simple formula plus one or two calls at the top.
 - **Directness first.** Match the pseudocode. Prefer the explicit inverse to a solver. Note the robust alternative in a comment.
-- **Prefixes state intent.** `compute_`, `get_`, `convert_`, `set_`, `plot_`, `render_`, `load_`, `save_`, `run_`, `update_`, `apply_`, `build_`, `solve_`, `visualize_`, and for predicates, interfaces, and object life cycles `is_`, `has_`, `can_`, `should_`, `parse_`, `configure_`, `initialize_`, `send_`, `receive_`, `publish_`. Callbacks take a suffix instead: `*_callback` in Python, `*Callback` in C++.
+- **Prefixes state intent.** `compute_`, `get_`, `convert_`, `set_`, `plot_`, `render_`, `load_`, `save_`, `express_`, `rotate_`, `pack_`, `sample_`, `run_`, `update_`, `advance_`, `integrate_`, `apply_`, `build_`, `solve_`, `visualize_`, and for predicates, interfaces, and object life cycles `is_`, `has_`, `can_`, `should_`, `parse_`, `configure_`, `initialize_`, `send_`, `receive_`, `publish_`. Callbacks take a suffix instead: `*_callback` in Python, `*Callback` in C++.
 - **Case states kind.** Python classes are `PascalCase`; functions, methods, variables, and modules are `snake_case`; constants and enumeration values are `UPPER_SNAKE_CASE` (section 3.0). C++ follows section 4.0. Mathematical notation keeps its case.
 - **Objects own their state.** One class per entity, built by composition and constructor injection. Classes answer questions about themselves with `is_` / `has_` / `can_` / `should_` predicates, and fixed choices or modes are enumerations dispatched with `match` / `switch`. In Python, private implementation members use two leading underscores (a project preference that also keeps ROS 2 node attributes from colliding with `Node`'s, section 3.6). ROS objects in code are named `<topic or purpose>_<kind>` (section 6.2.1).
 - **Documentation first, then two blank lines, then pseudocode, then two blank lines, then code.** The same layout in Python and C++.
@@ -93,7 +93,7 @@ Python functions, methods, and variables use lowercase `snake_case`, and the ful
 | `update_` | One recursive step that folds new information into a current state (a filter measurement update, one optimizer iteration, a map update). It returns the new state. |
 | `advance_` | Step a state forward in time by one interval without new measurements (`advanceReferenceYaw`, `advancePlanarReferencePose`). Distinct from `update_`, which folds in new information. |
 | `integrate_` | Integrate a derivative over one interval with a named numerical method, composing its evaluations (`integrateStateDerivative`, RK2). A single integration formula on its own is a `compute_` building block (`computeRungeKutta2Step`). |
-| `apply_` | Apply a defined operation to supplied data (a motion model, a gate, a filter, or a frame transform). |
+| `apply_` | Apply a defined operation to supplied data (a motion model, a gate, or a filter). Re-expressing the same quantity in another frame is `express_` (or `rotate_`). |
 | `build_` | Construct and return a new structure from inputs by composing calls (a matrix, a cost map, a graph). |
 | `solve_` | Run a solver or search to completion (least squares, a QP, A*). |
 | `visualize_` | Present results to a person by composing `plot_` and `render_` blocks. It also covers animations, saved figures, and published markers, not only plots. |
@@ -325,7 +325,7 @@ def update_state_estimate( x_predicted : np.ndarray, P_predicted : np.ndarray, z
 
 
     # pseudo-code:
-    # K = compute_kalman_gain( P, H, R )
+    # K = compute_kalman_gain( P_predicted, H, R )
     # x = x_predicted + K @ ( z - H @ x_predicted )
     # P = ( I - K @ H ) @ P_predicted
 
@@ -415,10 +415,10 @@ This is the Python counterpart of section 4.1, adapted to Python's semantics. Wh
 
   ```python
   from dataclasses import dataclass, field
-  from enum import Enum
+  from enum import StrEnum
 
 
-  class PathStatus( Enum ):
+  class PathStatus( StrEnum ):
       FOUND         = "found"
       INVALID_START = "invalid_start"
       INVALID_GOAL  = "invalid_goal"
@@ -989,7 +989,7 @@ Eigen::Matrix4d computeBodyErrorTransform( const Eigen::Matrix4d & T_sb,
 
 - Plain data with no behavior is a `struct` with public members, for example
   `struct PlannerParameters { double lethalCost; double costWeight; };`.
-- A class with behavior keeps its data `private` and exposes it only through `get_` and `set_` member functions (section 2.1).
+- A class with behavior keeps its data `private` and exposes a deliberate public interface, as in Python (section 3.6): add a `get_` or `set_` member function only when callers need that access, and prefer an operation (`updatePosition`) to a raw setter where the state changes by a rule.
 - Values that describe one thing are grouped, in a `struct` or, for numeric quantities, an Eigen vector
   (`Eigen::Vector2d position`, not separate `x` and `y`). Numbered variables (`leg1_force`, `leg2_force`) and parallel
   arrays indexed by the same counter (`footX[ i ]`, `footY[ i ]`) are not used; use a `std::vector` of the struct.
@@ -1046,9 +1046,7 @@ Eigen::Matrix4d computeBodyErrorTransform( const Eigen::Matrix4d & T_sb,
   Python has none.
 - **`std::this_thread::sleep_for`** for pauses in console programs only, never in a real-time or ROS loop (use timers there).
 
----
-
-### Cite the equation or algorithm before pseudocode
+### 4.3 Cite the equation or algorithm before pseudocode
 
 For a mathematical building block or a substantive algorithm, place a compact reference comment immediately above the `pseudo-code:` header, in the same comment block. Give the stable ID and, when known, the section title and number in the project's equation reference. Use `§1.1` only for a verified section number; use `Eq. (…)` only when the exact number is known for the cited edition. The ID is authoritative if the reference is renumbered. Cite the specific variant, not a nearby formula. For orchestration, predicates, or launch behavior, cite an algorithm/contract section or the companion when no equation applies. Mark missing references explicitly rather than inventing anchors or numbers.
 
@@ -1061,6 +1059,8 @@ For a mathematical building block or a substantive algorithm, place a compact re
 Use the same placement with `#` comments in Python. This does not change the existing blank-line or function-body layout.
 
 On the next comment line, cite the companion's repository-relative Markdown file and stable block anchor (for example, `package/pseudocode/File.md#named-step`). The companion links back to this source file and qualified function. Verify that both directions refer to the same formula or algorithm variant, and mark a missing link rather than inventing one.
+
+---
 
 ## 5. Keeping IntelliSense working
 
@@ -1308,7 +1308,7 @@ Write nodes as composable nodes wherever possible, and migrate existing standalo
 - Launch such nodes in a component container with `ComposableNodeContainer` and `ComposableNode`.
 - Several composable nodes in one container communicate without serialization or copying when intra-process communication is enabled and messages are published as `std::unique_ptr`. This matters most for high-bandwidth streams such as point clouds and images.
 - The standalone executable remains a thin `main()` that instantiates the same class, for debugging.
-- Composition is a C++ capability. To my knowledge, a Python node cannot be loaded as a composable node in the Humble and Jazzy releases, so put high-bandwidth and latency-sensitive nodes in C++ as composable nodes, and keep Python for prototypes and low-rate nodes. Verify this against the pinned distribution.
+- Composition is a C++ capability. In the Humble and Jazzy releases, a Python node cannot be loaded as a composable node so put high-bandwidth and latency-sensitive nodes in C++ as composable nodes, and keep Python for prototypes and low-rate nodes. Verify this against the pinned distribution.
 - Use lifecycle nodes for components that need an explicit configure and activate sequence.
 
 ### 6.7 Logging
@@ -1319,38 +1319,70 @@ Write nodes as composable nodes wherever possible, and migrate existing standalo
 ### 6.8 Node example
 
 ```python
+#!/usr/bin/env python3
+"""
+Created on Tue Dec 1 13:56:03 2026
+
+Logs the body-frame error between the current and the desired end-effector pose.
+
+@author: Aidan Carrier
+"""
+
 import numpy as np
 import rclpy
+from geometry_msgs.msg import PoseStamped
 from rcl_interfaces.msg import ParameterDescriptor
 from rclpy.node import Node
-from geometry_msgs.msg import PoseStamped
+from rclpy.qos import QoSDurabilityPolicy, QoSProfile, QoSReliabilityPolicy, qos_profile_sensor_data
 
-from package_name.core import compute_body_error_transform
 from package_name.conversions import convert_pose_message_to_transform   # node layer: it reads a message type
+from package_name.core import compute_body_error_transform
+
+
+DEFAULT_DESIRED_POSE_TOPIC = "desired_pose"   # relative, so the launch file can remap it
+DEFAULT_CURRENT_POSE_TOPIC = "current_pose"   # relative, so the launch file can remap it
+LOG_PERIOD                 = 1.0              # s between log lines: the current pose arrives at sensor rate
 
 
 class BodyErrorNode( Node ):
+    """Compute the body-frame error transform each time a current pose arrives, and log its translation."""
+
 
     def __init__( self ) -> None:
+        """Declare the parameters and create the two pose subscriptions."""
+
+
         super().__init__( "body_error_node" )
 
 
-        self.declare_parameter( "desired_pose_topic", "desired_pose", ParameterDescriptor( description = "Topic carrying the desired end-effector pose." ) )
-        self.declare_parameter( "current_pose_topic", "current_pose", ParameterDescriptor( description = "Topic carrying the current end-effector pose." ) )
+        desired_pose_topic = self.declare_parameter( "desired_pose_topic", DEFAULT_DESIRED_POSE_TOPIC, ParameterDescriptor( description = "Topic carrying the desired end-effector pose." ) ).value
+        current_pose_topic = self.declare_parameter( "current_pose_topic", DEFAULT_CURRENT_POSE_TOPIC, ParameterDescriptor( description = "Topic carrying the current end-effector pose." ) ).value
 
 
-        self.__T_sd = None
+        # the desired pose is a goal: reliable, and kept for a node that starts late
+        desired_pose_qos = QoSProfile( depth       = 1,
+                                       reliability = QoSReliabilityPolicy.RELIABLE,
+                                       durability  = QoSDurabilityPolicy.TRANSIENT_LOCAL )
 
 
-        self.__desired_pose_subscription = self.create_subscription( PoseStamped, self.get_parameter( "desired_pose_topic" ).value, self.desired_pose_callback, 10 )
-        self.__current_pose_subscription = self.create_subscription( PoseStamped, self.get_parameter( "current_pose_topic" ).value, self.current_pose_callback, 10 )
+        self.__T_sd : np.ndarray | None = None
+
+
+        self.__desired_pose_subscription = self.create_subscription( PoseStamped, desired_pose_topic, self.desired_pose_callback, desired_pose_qos )
+        self.__current_pose_subscription = self.create_subscription( PoseStamped, current_pose_topic, self.current_pose_callback, qos_profile_sensor_data )
 
 
     def desired_pose_callback( self, message : PoseStamped ) -> None:
+        """Store the desired end-effector pose as a transform."""
+
+
         self.__T_sd = convert_pose_message_to_transform( message )
 
 
     def current_pose_callback( self, message : PoseStamped ) -> None:
+        """Compute and log the body-frame error for the current end-effector pose."""
+
+
         if not self.__has_desired_pose():
             return
 
@@ -1359,10 +1391,13 @@ class BodyErrorNode( Node ):
         T_bd = compute_body_error_transform( T_sb, self.__T_sd )
 
 
-        self.get_logger().info( f"Body error translation norm: {np.linalg.norm( T_bd[ : 3, 3 ] ):.3f} m" )
+        self.get_logger().info( f"Body error translation norm: {np.linalg.norm( T_bd[ : 3, 3 ] ):.3f} m", throttle_duration_sec = LOG_PERIOD )
 
 
     def __has_desired_pose( self ) -> bool:
+        """Determine whether a desired pose has been received."""
+
+
         return self.__T_sd is not None
 ```
 
@@ -1372,7 +1407,7 @@ The mathematics lives in `package_name.core`, which has no ROS imports. The node
 
 - Build with `colcon` using `ament_python` or `ament_cmake`. Add `ament_lint_auto` to the test dependencies.
 - Unit-test every building block directly (`pytest` for Python, `gtest` for C++), with no ROS running. Test nodes separately with launch tests.
-- The default linters (`ament_flake8`, `ament_cpplint`, `ament_uncrustify`) will reject this project's layout: spaces inside parentheses, aligned columns, spaces around keyword equals, and two blank lines inside a function. Do not reformat the code to satisfy them. Run each linter once and configure it to ignore only the specific rules it reports for this style (for `flake8` these are likely `E201`, `E202`, `E203`, `E221`, `E222`, `E241`, `E251`, `E303`, and possibly `E501`), and keep every other rule enabled.
+- The default linters (`ament_flake8`, `ament_cpplint`, `ament_uncrustify`) will reject this project's layout: spaces inside parentheses, aligned columns, spaces around keyword equals, and two blank lines inside a function. Do not reformat the code to satisfy them. Run each linter once and configure it to ignore only the specific rules it reports for this style (for `flake8` these are likely `E201`, `E202`, `E203`, `E221`, `E222`, `E241`, `E251`, `E303`, and possibly `E501`), and keep every other rule enabled. The [`.flake8`](.flake8) file in this repository does this for `flake8`; copy it to a project root.
 
 ### 6.10 References
 

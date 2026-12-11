@@ -4,7 +4,7 @@ Standard for `README.md` files in ROS 2 repositories (single- and multi-package)
 
 [`example_readme.md`](example_readme.md) shows every section and element this format allows, filled in for a fictional robot.
 
-Prefer concise prose, diagrams, equations, code blocks and compact lists to tables in all project documentation. Reserve tables for genuine row-and-column comparisons or dense structured reference data when they materially improve readability. Do not add tables by default; preserve existing tables when useful.
+Prefer concise prose, diagrams, equations, code blocks and compact lists to tables for descriptions and procedures. Use tables only for the dense reference data listed under General Conventions (hardware components, pinouts, arguments, modes, test results, videos); preserve existing tables when useful.
 
 ## General Conventions
 

@@ -1,0 +1,29 @@
+# flake8 settings for the layout in code_format.md: spaces inside brackets, aligned columns,
+# spaces around keyword "=", and two blank lines inside functions. Every other rule stays on.
+[flake8]
+extend-ignore =
+    # whitespace after "(" or "["
+    E201,
+    # whitespace before ")" or "]"
+    E202,
+    # whitespace before ":" (annotations are written "name : type")
+    E203,
+    # multiple spaces before / after an operator (vertical alignment)
+    E221,
+    E222,
+    # multiple spaces after "," (vertical alignment)
+    E241,
+    # spaces around keyword / parameter "="
+    E251,
+    E252,
+    # too many blank lines (two blank lines between groups inside a function)
+    E303,
+    # Plugins that ROS 2's ament_flake8 loads:
+    # blank lines after docstrings (two empty lines after every docstring)
+    D202,
+    D204,
+    # module header starts with "Created on ...", not a sentence
+    D400,
+    # double-quoted strings
+    Q000,
+max-line-length = 160
